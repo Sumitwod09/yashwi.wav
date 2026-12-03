@@ -29,27 +29,9 @@ export function InstagramEmbedCard({ work }: { work: InstagramWork }) {
         minWidth: 0,
       }}
     >
-      <div
-        style={{
-          display: "flex",
-          flexWrap: "wrap",
-          justifyContent: "space-between",
-          alignItems: "center",
-          gap: 8,
-        }}
-      >
-        <span className="font-mono" style={{ color: "var(--accent-signal)" }}>
-          {work.credit}
-        </span>
-        <a
-          href={cleanPermalink}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="font-mono link-signal"
-        >
-          OPEN
-        </a>
-      </div>
+      <span className="font-mono" style={{ color: "var(--accent-signal)" }}>
+        {work.credit}
+      </span>
 
       <h2 className="font-serif" style={{ fontSize: "clamp(1.35rem, 2.6vw, 1.75rem)", margin: 0 }}>
         {work.title}
@@ -104,6 +86,17 @@ export function InstagramEmbedCard({ work }: { work: InstagramWork }) {
             pointerEvents: "auto",
           }}
         />
+      </div>
+
+      <div style={{ display: "flex", justifyContent: "center", paddingTop: 4 }}>
+        <a
+          href={cleanPermalink}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="btn-secondary"
+        >
+          View on Instagram
+        </a>
       </div>
     </article>
   );

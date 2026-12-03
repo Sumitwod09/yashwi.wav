@@ -72,8 +72,7 @@ export const SITE = {
   description:
     "Designer and singer in Mumbai and Pune. Cover art, vocal features, and voiceover.",
   positioning: "Designer and singer, Mumbai / Pune. Covers, features, voice.",
-  availability: "OPEN FOR COVER ART / 2 SLOTS / DEC",
-  footerMeta: "yashwi.wav",
+  footerMeta: "Yashwi Jain",
   // Assembled at click time in BiltyBuilder so the raw address is absent from static HTML.
   contactUser: "hello",
   contactDomain: "yashwi.com",
@@ -87,8 +86,7 @@ export const NAV_ITEMS: NavItem[] = [
   { code: "01", label: "INDEX", href: "/" },
   { code: "02", label: "DESIGN", href: "/design" },
   { code: "03", label: "MUSIC", href: "/music" },
-  { code: "04", label: "VOICE", href: "/voice" },
-  { code: "05", label: "ABOUT", href: "/about" },
+  { code: "04", label: "ABOUT", href: "/about" },
 ];
 
 export const ROLE_TRACKS: RoleTrack[] = [
@@ -140,20 +138,14 @@ export const CONTENTS_INDEX = [
   {
     number: "02",
     title: "Design",
-    descriptor: "Cover art, 64 px queue tests, and discarded directions",
+    descriptor: "Cover art and visual work",
     href: "/design",
   },
   {
     number: "03",
     title: "Music",
-    descriptor: "still so far, lyric notebook scans, and tape logs",
+    descriptor: "still so far, lyrics, and tape log",
     href: "/music",
-  },
-  {
-    number: "04",
-    title: "Voice",
-    descriptor: "60 second reel, character takes, and accent toggle",
-    href: "/voice",
   },
 ];
 
@@ -269,14 +261,43 @@ export const DESIGN_PROJECTS: DesignProject[] = [
 ];
 
 export const LYRIC_CARD = {
-  title: "toothbrush song (demo)",
-  coWriter: "@mdfahadd10",
-  note: "Co-written with @mdfahadd10.",
+  title: "still so far",
+  coWriter: "Yashwi Jain, Sand Jar, @plslilhelp",
+  note: "Lyrics for still so far.",
   lines: [
-    "two toothbrushes by the bathroom sink, one still dry from tuesday",
-    "we split the rent on silence and forgot whose turn it was to pay",
-    "mumbai rain on the tin roof sounds like static on an old cassette",
-    "i keep your spare key in the jar of coins i never spend",
+    "I know I'm here but I wish",
+    "You told me where I am",
+    "This place is who I was",
+    "We were where I am",
+    "You're in the coves of my brain",
+    "Where this withered away",
+    "Your eyes pierce through the decays",
+    "But you're so far",
+    "So far (so far)",
+    "So far away (so far away)",
+    "I ask all these questions",
+    "You lie next to me but you're clothed",
+    "I wait to hear my answer",
+    "Tell me how good I made you feel",
+    "Tell me how I could keep this here",
+    "Tell me where this good is at home now",
+    "No I will wait",
+    "I'm not in your ear (this inches to me)",
+    "An inch is all you give me",
+    "You're in the coves of my brain",
+    "Where I gave you my place",
+    "Your eyes pierce through the decays",
+    "You're still so far",
+    "So far (so far)",
+    "So far away (so far away)",
+    "So far (so far away)",
+    "So far away (so far away)",
+    "The rest of me",
+    "The best of you",
+    "Is what I vested in",
+    "The death of me",
+    "The birth of you",
+    "Is how I rested",
   ],
 };
 

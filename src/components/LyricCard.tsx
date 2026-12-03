@@ -68,7 +68,16 @@ export function LyricCard() {
         </div>
       </div>
 
-      <div style={{ display: "grid", gap: 6, marginBottom: 20 }}>
+      <div
+        style={{
+          display: "grid",
+          gap: 6,
+          marginBottom: 20,
+          maxHeight: 280,
+          overflowY: "auto",
+          paddingRight: 6,
+        }}
+      >
         {LYRIC_CARD.lines.map((line, i) => {
           const active = i === selectedIndex;
           return (
