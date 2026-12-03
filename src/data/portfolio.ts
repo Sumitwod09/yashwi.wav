@@ -73,7 +73,7 @@ export const SITE = {
     "Designer and singer in Mumbai and Pune. Cover art, vocal features, and voiceover.",
   positioning: "Designer and singer, Mumbai / Pune. Covers, features, voice.",
   availability: "OPEN FOR COVER ART / 2 SLOTS / DEC",
-  footerMeta: "yashwi.wav / 48 kHz / 24 bit / stereo",
+  footerMeta: "yashwi.wav",
   // Assembled at click time in BiltyBuilder so the raw address is absent from static HTML.
   contactUser: "hello",
   contactDomain: "yashwi.com",

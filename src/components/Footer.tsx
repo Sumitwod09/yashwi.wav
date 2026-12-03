@@ -10,15 +10,7 @@ const InspectGridOverlay = dynamic(
 );
 
 export function Footer() {
-  const [secondsOnPage, setSecondsOnPage] = useState(0);
   const [inspectOn, setInspectOn] = useState(false);
-
-  useEffect(() => {
-    const timer = window.setInterval(() => {
-      setSecondsOnPage((s) => s + 1);
-    }, 1000);
-    return () => window.clearInterval(timer);
-  }, []);
 
   useEffect(() => {
     document.documentElement.setAttribute("data-inspect", inspectOn ? "true" : "false");
@@ -67,12 +59,8 @@ export function Footer() {
               textAlign: "left",
             }}
           >
-            {SITE.footerMeta} / duration = {secondsOnPage}s {inspectOn ? "[GRID ON]" : ""}
+            {SITE.footerMeta}
           </button>
-
-          <div className="font-mono" style={{ color: "var(--text-secondary)" }}>
-            NO COOKIES BEFORE PLAY / STATIC EXPORT
-          </div>
         </div>
       </footer>
     </>
