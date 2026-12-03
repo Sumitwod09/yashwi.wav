@@ -14,9 +14,9 @@ export default function NotFound() {
         Try one of the five pressed sides below.
       </p>
 
-      <ul style={{ listStyle: "none", padding: 0, margin: 0, borderTop: "1px solid var(--border-hairline)" }}>
+      <ul style={{ listStyle: "none", padding: 0, margin: 0, display: "grid", gap: 10 }}>
         {NAV_ITEMS.map((item) => (
-          <li key={item.href} className="hairline-bottom">
+          <li key={item.href} className="hairline-box" style={{ paddingInline: 18 }}>
             <Link
               href={item.href}
               style={{

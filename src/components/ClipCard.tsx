@@ -89,7 +89,6 @@ export function ClipCard({
         style={{
           margin: 0,
           paddingTop: 12,
-          borderTop: "1px solid var(--border-hairline)",
           color: "var(--text-secondary)",
           fontSize: 15,
         }}

@@ -16,7 +16,7 @@ export function Nav() {
         position: "sticky",
         top: 0,
         zIndex: 45,
-        backgroundColor: "rgba(11, 11, 13, 0.94)",
+        backgroundColor: "rgba(61, 8, 20, 0.94)",
         backdropFilter: "blur(6px)",
       }}
     >
@@ -44,7 +44,6 @@ export function Nav() {
             className="font-mono nav-availability"
             style={{
               color: "var(--accent-signal)",
-              borderLeft: "1px solid var(--border-hairline)",
               paddingLeft: 14,
             }}
           >

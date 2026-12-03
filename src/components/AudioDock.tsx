@@ -101,7 +101,6 @@ export function AudioDock() {
         bottom: 0,
         zIndex: 50,
         backgroundColor: "var(--bg-elevated)",
-        borderTop: "1px solid var(--border-control)",
         paddingBottom: "env(safe-area-inset-bottom, 0px)",
       }}
     >
@@ -111,7 +110,6 @@ export function AudioDock() {
           style={{
             paddingTop: 12,
             paddingBottom: 12,
-            borderBottom: "1px solid var(--border-hairline)",
           }}
         >
           <div
@@ -147,7 +145,7 @@ export function AudioDock() {
                 flexWrap: "wrap",
                 gap: 12,
                 padding: 12,
-                border: "1px solid var(--border-hairline)",
+                borderRadius: 12,
                 backgroundColor: "var(--bg-canvas)",
               }}
             >

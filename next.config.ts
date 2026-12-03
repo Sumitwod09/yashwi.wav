@@ -2,9 +2,10 @@ import type { NextConfig } from "next";
 import { PHASE_PRODUCTION_BUILD } from "next/constants";
 
 export default function config(phase: string): NextConfig {
+  const isBuild = phase === PHASE_PRODUCTION_BUILD;
   return {
-    output: "export",
-    distDir: phase === PHASE_PRODUCTION_BUILD ? ".next-export" : ".next",
+    output: isBuild ? "export" : undefined,
+    distDir: isBuild ? ".next-export" : ".next",
     poweredByHeader: false,
     productionBrowserSourceMaps: false,
     images: {

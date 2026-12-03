@@ -75,9 +75,9 @@ export default function IndexPage() {
           </span>
         </div>
 
-        <ul style={{ listStyle: "none", margin: 0, padding: 0, borderTop: "1px solid var(--border-hairline)" }}>
+        <ul style={{ listStyle: "none", margin: 0, padding: 0, display: "grid", gap: 12 }}>
           {CONTENTS_INDEX.map((row) => (
-            <li key={row.href} className="hairline-bottom">
+            <li key={row.href} className="hairline-box" style={{ paddingInline: 20 }}>
               <Link
                 href={row.href}
                 className="link-signal"

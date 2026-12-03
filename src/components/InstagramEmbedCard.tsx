@@ -95,7 +95,7 @@ export function InstagramEmbedCard({ work }: { work: InstagramWork }) {
       {!loaded ? (
         <div
           style={{
-            border: "1px solid var(--border-hairline)",
+            borderRadius: 12,
             backgroundColor: "var(--bg-canvas)",
             padding: "28px 18px",
             display: "flex",

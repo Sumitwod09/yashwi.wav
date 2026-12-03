@@ -65,10 +65,11 @@ export function BiltyBuilder() {
   const inputStyle: React.CSSProperties = {
     width: "100%",
     minHeight: 44,
-    padding: "10px 12px",
+    padding: "10px 14px",
+    borderRadius: 12,
     backgroundColor: "var(--bg-canvas)",
     color: "var(--text-primary)",
-    border: "1px solid var(--border-control)",
+    border: "none",
     fontFamily: "var(--font-sans)",
     fontSize: 15,
   };
@@ -78,8 +79,6 @@ export function BiltyBuilder() {
       className="hairline-box"
       style={{
         padding: "clamp(18px, 3vw, 32px)",
-        borderStyle: "dashed",
-        borderColor: "var(--border-control)",
       }}
     >
       <div
@@ -91,7 +90,6 @@ export function BiltyBuilder() {
           gap: 12,
           paddingBottom: 16,
           marginBottom: 20,
-          borderBottom: "1px solid var(--border-hairline)",
         }}
       >
         <div>
@@ -106,8 +104,8 @@ export function BiltyBuilder() {
         <div
           className="font-mono"
           style={{
-            padding: "8px 12px",
-            border: "1px solid var(--border-hairline)",
+            padding: "8px 14px",
+            borderRadius: 9999,
             backgroundColor: "var(--bg-canvas)",
             color: "var(--accent-signal)",
           }}

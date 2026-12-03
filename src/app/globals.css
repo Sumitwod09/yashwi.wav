@@ -1,19 +1,22 @@
+@import url("https://db.onlinewebfonts.com/c/29ddb4605533a38e086b48fa105e0d12?family=Nohemi");
+
 :root {
   color-scheme: dark;
 
-  --bg-canvas: #0B0B0D;
-  --bg-elevated: #17171C;
-  --text-primary: #F3EFEA;
-  --text-secondary: #9A958E;
-  --accent-primary: #1E5644;
-  --accent-signal: #4FB38C;
-  --accent-warm: #C96A4B;
-  --border-hairline: rgba(243, 239, 234, 0.12);
-  --border-control: rgba(243, 239, 234, 0.40);
-  --focus-ring: #4FB38C;
+  /* Night Bordeaux, Lime Cream, Khaki Beige, Palm Leaf */
+  --bg-canvas: #3D0814;
+  --bg-elevated: #4C0D1B;
+  --text-primary: #E7F9A9;
+  --text-secondary: #C6B38E;
+  --accent-primary: #E7F9A9;
+  --accent-signal: #9A9B73;
+  --accent-warm: #C6B38E;
+  --border-hairline: transparent;
+  --border-control: rgba(231, 249, 169, 0.25);
+  --focus-ring: #E7F9A9;
 
-  --font-serif: Georgia, "Times New Roman", serif;
-  --font-sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-serif: "Nohemi", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-sans: "Nohemi", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 
   --gutter: 16px;
@@ -63,52 +66,42 @@ body {
 }
 
 ::selection {
-  background-color: var(--accent-warm);
-  color: var(--bg-canvas);
+  background-color: #E7F9A9;
+  color: #3D0814;
 }
 
-/* Focus rings */
 :focus-visible {
   outline: 2px solid var(--focus-ring);
   outline-offset: 2px;
 }
 
-/* Skip link */
 .skip-link {
   position: fixed;
   top: -100px;
   left: 16px;
   z-index: 100;
   padding: 10px 16px;
-  background-color: var(--accent-primary);
-  color: var(--text-primary);
-  font-family: var(--font-mono);
-  font-size: 12px;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
+  border-radius: 9999px;
+  background-color: #E7F9A9;
+  color: #3D0814;
+  font-family: var(--font-sans);
+  font-size: 13px;
+  font-weight: 600;
   text-decoration: none;
-  border: 1px solid var(--accent-signal);
 }
 
 .skip-link:focus {
   top: 16px;
 }
 
-/* Subtle static grain tile (no live SVG filter repaint cost) */
 .grain-layer {
-  position: fixed;
-  inset: 0;
-  pointer-events: none;
-  z-index: 40;
-  opacity: 0.045;
-  background-image: radial-gradient(rgba(243, 239, 234, 0.45) 0.5px, transparent 0.5px);
-  background-size: 4px 4px;
+  display: none;
 }
 
 /* Typography helpers */
 .font-serif {
   font-family: var(--font-serif);
-  font-weight: 400;
+  font-weight: 600;
   letter-spacing: -0.02em;
 }
 
@@ -131,16 +124,18 @@ body {
   padding-inline: var(--page-margin);
 }
 
+/* Lines removed per user request: rely on spacing and soft surface shifts */
 .hairline-top {
-  border-top: 1px solid var(--border-hairline);
+  border-top: none;
 }
 
 .hairline-bottom {
-  border-bottom: 1px solid var(--border-hairline);
+  border-bottom: none;
 }
 
 .hairline-box {
-  border: 1px solid var(--border-hairline);
+  border: none;
+  border-radius: 16px;
   background-color: var(--bg-elevated);
 }
 
@@ -150,21 +145,23 @@ body {
   align-items: center;
   justify-content: center;
   min-height: 44px;
-  padding: 10px 20px;
-  background-color: var(--accent-primary);
-  color: var(--text-primary);
-  border: 1px solid var(--border-control);
-  font-family: var(--font-mono);
-  font-size: 12px;
+  padding: 10px 22px;
+  border-radius: 9999px;
+  background-color: #E7F9A9;
+  color: #3D0814;
+  border: none;
+  font-family: var(--font-sans);
+  font-size: 13px;
+  font-weight: 600;
   text-transform: uppercase;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.06em;
   text-decoration: none;
   cursor: pointer;
-  transition: transform 150ms ease, opacity 150ms ease, border-color 150ms ease;
+  transition: transform 150ms ease, opacity 150ms ease, background-color 150ms ease;
 }
 
 .btn-primary:hover {
-  border-color: var(--accent-signal);
+  background-color: #C6B38E;
 }
 
 .btn-secondary {
@@ -172,40 +169,39 @@ body {
   align-items: center;
   justify-content: center;
   min-height: 44px;
-  padding: 10px 18px;
-  background-color: transparent;
-  color: var(--text-primary);
-  border: 1px solid var(--border-control);
-  font-family: var(--font-mono);
-  font-size: 12px;
+  padding: 10px 20px;
+  border-radius: 9999px;
+  background-color: rgba(154, 155, 115, 0.22);
+  color: #E7F9A9;
+  border: none;
+  font-family: var(--font-sans);
+  font-size: 13px;
+  font-weight: 500;
   text-transform: uppercase;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.06em;
   text-decoration: none;
   cursor: pointer;
-  transition: border-color 150ms ease, color 150ms ease;
+  transition: background-color 150ms ease, color 150ms ease;
 }
 
 .btn-secondary:hover {
-  border-color: var(--accent-signal);
-  color: var(--accent-signal);
+  background-color: #9A9B73;
+  color: #3D0814;
 }
 
 .link-signal {
   color: var(--text-primary);
-  text-decoration: underline;
-  text-decoration-color: var(--border-control);
-  text-underline-offset: 4px;
-  transition: color 150ms ease, text-decoration-color 150ms ease;
+  text-decoration: none;
+  transition: color 150ms ease, opacity 150ms ease;
 }
 
 .link-signal:hover {
-  color: var(--accent-signal);
-  text-decoration-color: var(--accent-signal);
+  color: #C6B38E;
 }
 
 /* Inspect Grid mode */
 html[data-inspect="true"] * {
-  outline: 1px solid rgba(79, 179, 140, 0.22);
+  outline: 1px solid rgba(231, 249, 169, 0.22);
 }
 
 .inspect-overlay {
@@ -241,7 +237,6 @@ html[data-inspect="true"] .inspect-overlay {
   pointer-events: none;
 }
 
-/* Reduced motion */
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
@@ -253,7 +248,6 @@ html[data-inspect="true"] .inspect-overlay {
   }
 }
 
-/* Print stylesheet for /about press one-sheet */
 @media print {
   body {
     background: #ffffff !important;
@@ -266,12 +260,8 @@ html[data-inspect="true"] .inspect-overlay {
   footer {
     display: none !important;
   }
-  .print-only {
-    display: block !important;
-  }
   .hairline-box {
     background: #ffffff !important;
-    border-color: #cccccc !important;
   }
   a {
     color: #111111 !important;

@@ -26,11 +26,7 @@ export function LyricCard() {
       className="hairline-box"
       style={{
         padding: "clamp(18px, 3vw, 28px)",
-        backgroundColor: skin === "notebook" ? "#1A1916" : "var(--bg-elevated)",
-        backgroundImage:
-          skin === "notebook"
-            ? "repeating-linear-gradient(transparent, transparent 35px, rgba(243,239,234,0.09) 36px)"
-            : "none",
+        backgroundColor: skin === "notebook" ? "#4A0B18" : "var(--bg-elevated)",
       }}
     >
       <div
@@ -84,13 +80,14 @@ export function LyricCard() {
               className="font-serif"
               style={{
                 textAlign: "left",
-                padding: "10px 12px",
+                padding: "10px 14px",
                 minHeight: 44,
+                borderRadius: 10,
                 fontSize: "clamp(1.1rem, 2.2vw, 1.35rem)",
                 fontStyle: skin === "notebook" ? "italic" : "normal",
-                backgroundColor: active ? "var(--accent-primary)" : "transparent",
-                color: "var(--text-primary)",
-                border: active ? "1px solid var(--border-control)" : "1px solid transparent",
+                backgroundColor: active ? "#E7F9A9" : "transparent",
+                color: active ? "#3D0814" : "var(--text-primary)",
+                border: "none",
                 cursor: "pointer",
               }}
             >

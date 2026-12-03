@@ -51,7 +51,7 @@ export function WelcomeSongPopup() {
         position: "fixed",
         inset: 0,
         zIndex: 80,
-        backgroundColor: "rgba(11, 11, 13, 0.78)",
+        backgroundColor: "rgba(61, 8, 20, 0.82)",
         display: "flex",
         alignItems: "center",
         justifyContent: "center",

@@ -36,8 +36,10 @@ export function RoleTracklist() {
                     justifyContent: "space-between",
                     gap: 12,
                     border: "none",
-                    backgroundColor: isOpen ? "var(--accent-primary)" : "transparent",
-                    color: "var(--text-primary)",
+                    borderRadius: 12,
+                    marginBottom: 6,
+                    backgroundColor: isOpen ? "#9A9B73" : "rgba(76, 13, 27, 0.55)",
+                    color: isOpen ? "#3D0814" : "var(--text-primary)",
                     cursor: "pointer",
                     textAlign: "left",
                     transition: "background-color 150ms ease",
@@ -46,7 +48,7 @@ export function RoleTracklist() {
                   <span style={{ display: "flex", alignItems: "baseline", gap: 14 }}>
                     <span
                       className="font-mono"
-                      style={{ color: isOpen ? "var(--text-primary)" : "var(--text-secondary)" }}
+                      style={{ color: isOpen ? "#3D0814" : "var(--text-secondary)" }}
                     >
                       {track.number}
                     </span>
@@ -56,7 +58,7 @@ export function RoleTracklist() {
                   </span>
                   <span
                     className="font-mono"
-                    style={{ color: isOpen ? "var(--text-primary)" : "var(--text-secondary)" }}
+                    style={{ color: isOpen ? "#3D0814" : "var(--text-secondary)" }}
                   >
                     {track.timecode}
                   </span>
@@ -64,7 +66,9 @@ export function RoleTracklist() {
                 {isOpen && (
                   <div
                     style={{
-                      padding: "12px 14px 16px 46px",
+                      padding: "12px 16px 16px 46px",
+                      marginBottom: 8,
+                      borderRadius: 12,
                       backgroundColor: "var(--bg-elevated)",
                     }}
                   >
