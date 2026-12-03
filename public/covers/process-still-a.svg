@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" width="800" height="800">
+  <rect width="800" height="800" fill="#17171C"/>
+  <rect x="36" y="36" width="728" height="728" fill="none" stroke="#9A958E" stroke-opacity="0.18" stroke-width="2"/>
+  <rect x="36" y="540" width="728" height="4" fill="#4FB38C"/>
+  <text x="64" y="480" fill="#9A958E" font-family="Georgia, serif" font-size="72" font-style="italic">REJECT A</text>
+  <text x="64" y="610" fill="#9A958E" fill-opacity="0.72" font-family="monospace" font-size="22" letter-spacing="3">STACKED SANS TEST</text>
+  <circle cx="700" cy="110" r="24" fill="none" stroke="#4FB38C" stroke-width="3"/>
+</svg>
