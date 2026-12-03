@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { VoiceStudio } from "@/components/VoiceStudio";
 
 export const metadata: Metadata = {
-  title: "04 / Voice",
+  title: "Voice",
   description:
     "54-second voiceover reel, commercial and character samples, transcripts, and British RP mode by Yashwi Jain.",
 };

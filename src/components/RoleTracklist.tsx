@@ -45,22 +45,8 @@ export function RoleTracklist() {
                     transition: "background-color 150ms ease",
                   }}
                 >
-                  <span style={{ display: "flex", alignItems: "baseline", gap: 14 }}>
-                    <span
-                      className="font-mono"
-                      style={{ color: isOpen ? "#3D0814" : "var(--text-secondary)" }}
-                    >
-                      {track.number}
-                    </span>
-                    <span className="font-serif" style={{ fontSize: 22 }}>
-                      {track.role}
-                    </span>
-                  </span>
-                  <span
-                    className="font-mono"
-                    style={{ color: isOpen ? "#3D0814" : "var(--text-secondary)" }}
-                  >
-                    {track.timecode}
+                  <span className="font-serif" style={{ fontSize: 22 }}>
+                    {track.role}
                   </span>
                 </button>
                 {isOpen && (

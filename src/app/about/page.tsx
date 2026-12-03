@@ -8,9 +8,9 @@ import {
 import { BiltyBuilder } from "@/components/BiltyBuilder";
 
 export const metadata: Metadata = {
-  title: "05 / About & Booking",
+  title: "About & Booking",
   description:
-    "Bio, verified credits directory, commission process, and bilty inquiry builder for Yashwi Jain (@yashwi.wav).",
+    "Bio, verified credits directory, commission process, and booking inquiry for Yashwi Jain (@yashwi.wav).",
 };
 
 export default function AboutPage() {
@@ -41,21 +41,9 @@ export default function AboutPage() {
 
       {/* Commission process & availability */}
       <section className="hairline-top" style={{ paddingBlock: 36 }}>
-        <div
-          style={{
-            display: "flex",
-            flexWrap: "wrap",
-            justifyContent: "space-between",
-            alignItems: "center",
-            gap: 12,
-            marginBottom: 20,
-          }}
-        >
+        <div style={{ marginBottom: 20 }}>
           <span className="font-mono" style={{ color: "var(--text-secondary)" }}>
             HOW A COMMISSION WORKS
-          </span>
-          <span className="font-mono" style={{ color: "var(--accent-signal)" }}>
-            {SITE.availability}
           </span>
         </div>
 

@@ -8,21 +8,9 @@ export default function IndexPage() {
     <div>
       {/* Above-the-fold Hero */}
       <section style={{ paddingBlock: "clamp(24px, 5vw, 56px)" }}>
-        <div
-          style={{
-            display: "flex",
-            flexWrap: "wrap",
-            alignItems: "center",
-            justifyContent: "space-between",
-            gap: 12,
-            marginBottom: 16,
-          }}
-        >
+        <div style={{ marginBottom: 16 }}>
           <span className="font-mono" style={{ color: "var(--text-secondary)" }}>
             HOME {SITE.handle}
-          </span>
-          <span className="font-mono" style={{ color: "var(--accent-signal)" }}>
-            {SITE.availability}
           </span>
         </div>
 
@@ -83,16 +71,13 @@ export default function IndexPage() {
                 className="link-signal"
                 style={{
                   display: "grid",
-                  gridTemplateColumns: "44px minmax(0, 1fr) auto",
+                  gridTemplateColumns: "minmax(0, 1fr) auto",
                   alignItems: "center",
                   gap: 16,
                   paddingBlock: 20,
                   textDecoration: "none",
                 }}
               >
-                <span className="font-mono" style={{ color: "var(--accent-signal)" }}>
-                  {row.number}
-                </span>
                 <div>
                   <div className="font-serif" style={{ fontSize: "clamp(1.75rem, 3.5vw, 2.75rem)", lineHeight: 1.1 }}>
                     {row.title}

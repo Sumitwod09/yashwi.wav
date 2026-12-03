@@ -40,15 +40,6 @@ export function Nav() {
           >
             {SITE.handle}
           </Link>
-          <span
-            className="font-mono nav-availability"
-            style={{
-              color: "var(--accent-signal)",
-              paddingLeft: 14,
-            }}
-          >
-            {SITE.availability}
-          </span>
         </div>
 
         {/* Desktop links */}

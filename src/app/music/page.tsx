@@ -4,7 +4,7 @@ import { MusicSpotlight } from "@/components/MusicSpotlight";
 import { LyricCard } from "@/components/LyricCard";
 
 export const metadata: Metadata = {
-  title: "03 / Music",
+  title: "Music",
   description:
     "still so far debut release, lyric notebook card, and studio tape log by Yashwi Jain.",
 };

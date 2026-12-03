@@ -139,6 +139,19 @@ body {
   background-color: var(--bg-elevated);
 }
 
+@keyframes skeletonPulse {
+  0%, 100% {
+    opacity: 0.65;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+.skeleton-pulse {
+  animation: skeletonPulse 1.4s ease-in-out infinite;
+}
+
 /* Buttons and interactive controls */
 .btn-primary {
   display: inline-flex;

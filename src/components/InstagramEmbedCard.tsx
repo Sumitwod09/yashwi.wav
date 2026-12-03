@@ -8,56 +8,24 @@ export interface InstagramWork {
   credit: string;
   kind: "Post" | "Reel";
   permalink: string;
-  captionNote: string;
-}
-
-declare global {
-  interface Window {
-    instgrm?: {
-      Embeds?: {
-        process: () => void;
-      };
-    };
-  }
-}
-
-function loadInstagramEmbedScript() {
-  if (typeof document === "undefined") return;
-  if (window.instgrm?.Embeds) {
-    window.instgrm.Embeds.process();
-    return;
-  }
-  if (!document.getElementById("instagram-embed-script")) {
-    const script = document.createElement("script");
-    script.id = "instagram-embed-script";
-    script.src = "https://www.instagram.com/embed.js";
-    script.async = true;
-    script.onload = () => {
-      window.instgrm?.Embeds?.process();
-    };
-    document.body.appendChild(script);
-  }
 }
 
 export function InstagramEmbedCard({ work }: { work: InstagramWork }) {
-  const [loaded, setLoaded] = useState(false);
+  const [ready, setReady] = useState(false);
 
-  function handleLoad() {
-    setLoaded(true);
-    // Defer one tick so the blockquote is in the DOM before process() runs
-    window.setTimeout(() => {
-      loadInstagramEmbedScript();
-    }, 0);
-  }
+  const cleanPermalink = work.permalink.endsWith("/")
+    ? work.permalink
+    : `${work.permalink}/`;
 
   return (
     <article
       className="hairline-box"
       style={{
         padding: "clamp(16px, 2.5vw, 24px)",
+        backgroundColor: "var(--bg-elevated)",
         display: "flex",
         flexDirection: "column",
-        gap: 16,
+        gap: 14,
         minWidth: 0,
       }}
     >
@@ -71,77 +39,72 @@ export function InstagramEmbedCard({ work }: { work: InstagramWork }) {
         }}
       >
         <span className="font-mono" style={{ color: "var(--accent-signal)" }}>
-          INSTAGRAM {work.kind.toUpperCase()} / {work.credit}
+          {work.credit}
         </span>
         <a
-          href={work.permalink}
+          href={cleanPermalink}
           target="_blank"
           rel="noopener noreferrer"
           className="font-mono link-signal"
         >
-          OPEN POST
+          OPEN
         </a>
       </div>
 
-      <div>
-        <h2 className="font-serif" style={{ fontSize: "clamp(1.5rem, 3vw, 2rem)", margin: "0 0 6px" }}>
-          {work.title}
-        </h2>
-        <p style={{ margin: 0, fontSize: 14, color: "var(--text-secondary)" }}>
-          {work.captionNote}
-        </p>
-      </div>
+      <h2 className="font-serif" style={{ fontSize: "clamp(1.35rem, 2.6vw, 1.75rem)", margin: 0 }}>
+        {work.title}
+      </h2>
 
-      {!loaded ? (
-        <div
-          style={{
-            borderRadius: 12,
-            backgroundColor: "var(--bg-canvas)",
-            padding: "28px 18px",
-            display: "flex",
-            flexDirection: "column",
-            alignItems: "flex-start",
-            gap: 12,
-          }}
-        >
-          <p className="font-mono" style={{ margin: 0, color: "var(--text-secondary)" }}>
-            EMBED PAUSED FOR FAST LOAD / CLICK TO VIEW
-          </p>
-          <button type="button" className="btn-primary" onClick={handleLoad}>
-            Load Instagram {work.kind}
-          </button>
-        </div>
-      ) : (
-        <div style={{ width: "100%", overflowX: "auto" }}>
-          <blockquote
-            className="instagram-media"
-            data-instgrm-captioned=""
-            data-instgrm-permalink={`${work.permalink}?utm_source=ig_embed&utm_campaign=loading`}
-            data-instgrm-version="14"
+      {/* Cropped, non-scrollable container showing just the post media */}
+      <div
+        style={{
+          position: "relative",
+          width: "100%",
+          aspectRatio: "1 / 1",
+          borderRadius: 12,
+          overflow: "hidden",
+          backgroundColor: "var(--bg-canvas)",
+        }}
+      >
+        {!ready && (
+          <div
+            aria-hidden="true"
+            className="skeleton-pulse"
             style={{
-              background: "#FFF",
-              border: 0,
-              borderRadius: "3px",
-              margin: "0 auto",
-              maxWidth: "540px",
-              minWidth: "280px",
-              width: "100%",
-              padding: 0,
+              position: "absolute",
+              inset: 0,
+              backgroundColor: "var(--bg-canvas)",
+              display: "flex",
+              flexDirection: "column",
+              justifyContent: "space-between",
+              padding: 18,
+              zIndex: 2,
             }}
           >
-            <div style={{ padding: 16 }}>
-              <a
-                href={`${work.permalink}?utm_source=ig_embed&utm_campaign=loading`}
-                target="_blank"
-                rel="noopener noreferrer"
-                style={{ color: "#16131F", textDecoration: "none", fontSize: 14 }}
-              >
-                View this {work.kind.toLowerCase()} on Instagram ({work.credit})
-              </a>
-            </div>
-          </blockquote>
-        </div>
-      )}
+            <div style={{ width: "45%", height: 12, borderRadius: 6, backgroundColor: "rgba(231, 249, 169, 0.14)" }} />
+            <div style={{ width: "100%", height: "72%", borderRadius: 10, backgroundColor: "rgba(231, 249, 169, 0.08)" }} />
+            <div style={{ width: "60%", height: 12, borderRadius: 6, backgroundColor: "rgba(231, 249, 169, 0.12)" }} />
+          </div>
+        )}
+
+        <iframe
+          title={work.title}
+          src={`${cleanPermalink}embed/`}
+          scrolling="no"
+          loading="lazy"
+          onLoad={() => setReady(true)}
+          style={{
+            position: "absolute",
+            top: -54,
+            left: 0,
+            width: "100%",
+            height: "calc(100% + 160px)",
+            border: 0,
+            overflow: "hidden",
+            pointerEvents: "auto",
+          }}
+        />
+      </div>
     </article>
   );
 }

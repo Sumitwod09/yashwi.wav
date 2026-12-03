@@ -1,65 +1,78 @@
 "use client";
 
-import { useMemo, useState } from "react";
-import { BILTY_TAGS, BUDGET_BUCKETS, SITE } from "@/data/portfolio";
+import { useState } from "react";
+import { BILTY_TAGS, SITE } from "@/data/portfolio";
 import { trackEvent } from "./AudioEngine";
 
+type TagType = (typeof BILTY_TAGS)[number];
+
 export function BiltyBuilder() {
-  const [selectedTag, setSelectedTag] = useState<string>(BILTY_TAGS[0]);
-  const [fromName, setFromName] = useState("");
-  const [fromCity, setFromCity] = useState("");
-  const [scope, setScope] = useState("");
+  const [selectedTag, setSelectedTag] = useState<TagType>(BILTY_TAGS[0]);
+
+  // Shared / per-form fields
+  const [name, setName] = useState("");
+  const [city, setCity] = useState("");
   const [deadline, setDeadline] = useState("");
-  const [budget, setBudget] = useState<string>(BUDGET_BUCKETS[3]);
+  const [budget, setBudget] = useState("Open to discuss");
   const [refs, setRefs] = useState("");
-  const [source, setSource] = useState("");
-  const [statusMessage, setStatusMessage] = useState<string | null>(null);
-  const [showFallback, setShowFallback] = useState(false);
+  const [notes, setNotes] = useState("");
 
-  const filledCount = [fromName, fromCity, scope, deadline].filter((v) => v.trim().length > 0).length;
-  const distanceKm = 148 + filledCount * 32;
+  // Design-specific
+  const [projectTitle, setProjectTitle] = useState("");
+  const [deliverables, setDeliverables] = useState("Single cover (3000 px)");
 
-  const briefText = useMemo(() => {
-    return [
-      "CONSIGNMENT SLIP (BILTY) / YASHWI JAIN (@yashwi.wav)",
-      `CONSIGNMENT: ${selectedTag}`,
-      `FROM: ${fromName.trim() || "[Your name or label]"} (${fromCity.trim() || "[City]"})`,
-      "TO: Yashwi Jain, Mumbai / Pune",
-      `WEIGHT / SCOPE: ${scope.trim() || "[Project details]"}`,
-      `DELIVERY DATE: ${deadline.trim() || "[Target timeline]"}`,
-      `BUDGET RANGE: ${budget}`,
-      `REFERENCE LINKS: ${refs.trim() || "None"}`,
-      `FOUND VIA: ${source.trim() || "Direct"}`,
-    ].join("\n");
-  }, [selectedTag, fromName, fromCity, scope, deadline, budget, refs, source]);
+  // Vocal-specific
+  const [bpmKey, setBpmKey] = useState("");
+  const [demoLink, setDemoLink] = useState("");
 
-  async function handleCopyBrief() {
-    trackEvent("inquiry_copied_or_sent");
-    try {
-      await navigator.clipboard.writeText(briefText);
-      setStatusMessage("Brief copied to clipboard. Paste into DM or email.");
-      setShowFallback(false);
-    } catch {
-      setShowFallback(true);
-      setStatusMessage("Clipboard blocked in this browser. Copy manually from the box below.");
+  // Voiceover-specific
+  const [accentLang, setAccentLang] = useState("Indian English");
+  const [usageType, setUsageType] = useState("Web / Social");
+  const [wordCount, setWordCount] = useState("");
+
+  function buildBody(): string {
+    const lines: string[] = [`Type: ${selectedTag}`, `From: ${name.trim() || "-"}`];
+
+    if (selectedTag === "Cover art / visual identity") {
+      lines.push(
+        `Project: ${projectTitle.trim() || "-"}`,
+        `Deliverables: ${deliverables}`,
+        `Deadline: ${deadline.trim() || "-"}`,
+        `Budget: ${budget}`,
+        `References: ${refs.trim() || "-"}`,
+        `Notes: ${notes.trim() || "-"}`
+      );
+    } else if (selectedTag === "Vocal feature") {
+      lines.push(
+        `BPM / Key: ${bpmKey.trim() || "-"}`,
+        `Demo / Stems: ${demoLink.trim() || "-"}`,
+        `Target Release: ${deadline.trim() || "-"}`,
+        `Budget: ${budget}`,
+        `Direction: ${notes.trim() || "-"}`
+      );
+    } else if (selectedTag === "Voiceover / accent gig") {
+      lines.push(
+        `Accent / Language: ${accentLang}`,
+        `Usage: ${usageType}`,
+        `Length / Word Count: ${wordCount.trim() || "-"}`,
+        `Deadline: ${deadline.trim() || "-"}`,
+        `Budget: ${budget}`,
+        `Script / Notes: ${notes.trim() || "-"}`
+      );
+    } else {
+      lines.push(`City: ${city.trim() || "-"}`, `Message: ${notes.trim() || "-"}`);
     }
+
+    return lines.join("\n");
   }
 
-  function handleEmailBrief() {
+  function handleSendEmail(e: React.FormEvent) {
+    e.preventDefault();
     trackEvent("inquiry_copied_or_sent");
     const address = `${SITE.contactUser}@${SITE.contactDomain}`;
-    const subject = encodeURIComponent(`[Bilty] ${selectedTag} - ${fromName.trim() || "Inquiry"}`);
-    const body = encodeURIComponent(briefText);
-    const mailtoUrl = `mailto:${address}?subject=${subject}&body=${body}`;
-
-    if (mailtoUrl.length > 1600) {
-      setShowFallback(true);
-      setStatusMessage("Brief is too long for a mailto link. Copied below for manual paste.");
-      navigator.clipboard?.writeText(briefText).catch(() => {});
-      return;
-    }
-
-    window.location.href = mailtoUrl;
+    const subject = encodeURIComponent(`${selectedTag} — ${name.trim() || "Inquiry"}`);
+    const body = encodeURIComponent(buildBody().slice(0, 1400));
+    window.location.href = `mailto:${address}?subject=${subject}&body=${body}`;
   }
 
   const inputStyle: React.CSSProperties = {
@@ -75,206 +88,213 @@ export function BiltyBuilder() {
   };
 
   return (
-    <div
+    <form
+      onSubmit={handleSendEmail}
       className="hairline-box"
       style={{
         padding: "clamp(18px, 3vw, 32px)",
+        backgroundColor: "var(--bg-elevated)",
       }}
     >
-      <div
-        style={{
-          display: "flex",
-          flexWrap: "wrap",
-          justifyContent: "space-between",
-          alignItems: "center",
-          gap: 12,
-          paddingBottom: 16,
-          marginBottom: 20,
-        }}
-      >
-        <div>
-          <div className="font-mono" style={{ color: "var(--accent-signal)" }}>
-            CONSIGNMENT SLIP / BILTY
-          </div>
-          <h2 className="font-serif" style={{ fontSize: 30, margin: "4px 0 0" }}>
-            Book a Slot or Send a Brief
-          </h2>
+      <div style={{ marginBottom: 20 }}>
+        <div className="font-mono" style={{ color: "var(--accent-signal)", marginBottom: 4 }}>
+          BOOKING
         </div>
+        <h2 className="font-serif" style={{ fontSize: 30, margin: 0 }}>
+          Send a Brief
+        </h2>
+      </div>
 
+      {/* Category chips */}
+      <div style={{ display: "flex", flexWrap: "wrap", gap: 8, marginBottom: 24 }}>
+        {BILTY_TAGS.map((tag) => {
+          const active = selectedTag === tag;
+          return (
+            <button
+              key={tag}
+              type="button"
+              aria-pressed={active}
+              onClick={() => setSelectedTag(tag)}
+              className={active ? "btn-primary" : "btn-secondary"}
+            >
+              {tag}
+            </button>
+          );
+        })}
+      </div>
+
+      {/* Tailored form fields per chip */}
+      {selectedTag === "Cover art / visual identity" && (
         <div
-          className="font-mono"
           style={{
-            padding: "8px 14px",
-            borderRadius: 9999,
-            backgroundColor: "var(--bg-canvas)",
-            color: "var(--accent-signal)",
+            display: "grid",
+            gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 230px), 1fr))",
+            gap: 16,
+            marginBottom: 16,
           }}
         >
-          ROUTE METER: {distanceKm} KM / NO QUOTE
+          <label style={{ display: "grid", gap: 6 }}>
+            <span className="font-mono" style={{ color: "var(--text-secondary)" }}>Name or Label</span>
+            <input type="text" required value={name} onChange={(e) => setName(e.target.value)} placeholder="Aarav / Label" style={inputStyle} />
+          </label>
+          <label style={{ display: "grid", gap: 6 }}>
+            <span className="font-mono" style={{ color: "var(--text-secondary)" }}>Release Title</span>
+            <input type="text" value={projectTitle} onChange={(e) => setProjectTitle(e.target.value)} placeholder="Single / EP name" style={inputStyle} />
+          </label>
+          <label style={{ display: "grid", gap: 6 }}>
+            <span className="font-mono" style={{ color: "var(--text-secondary)" }}>Deliverables</span>
+            <select value={deliverables} onChange={(e) => setDeliverables(e.target.value)} style={inputStyle}>
+              <option value="Single cover (3000 px)">Single cover (3000 px)</option>
+              <option value="EP / Album package">EP / Album package</option>
+              <option value="Visual identity + merch">Visual identity + merch</option>
+            </select>
+          </label>
+          <label style={{ display: "grid", gap: 6 }}>
+            <span className="font-mono" style={{ color: "var(--text-secondary)" }}>Deadline</span>
+            <input type="text" value={deadline} onChange={(e) => setDeadline(e.target.value)} placeholder="e.g. Dec 20" style={inputStyle} />
+          </label>
+          <label style={{ display: "grid", gap: 6 }}>
+            <span className="font-mono" style={{ color: "var(--text-secondary)" }}>Budget (₹)</span>
+            <input
+              type="text"
+              value={budget}
+              onChange={(e) => setBudget(e.target.value)}
+              placeholder="Open to discuss (or enter ₹ amount)"
+              style={inputStyle}
+            />
+          </label>
+          <label style={{ display: "grid", gap: 6 }}>
+            <span className="font-mono" style={{ color: "var(--text-secondary)" }}>Moodboard / Links</span>
+            <input type="text" value={refs} onChange={(e) => setRefs(e.target.value)} placeholder="Drive / Pinterest / Spotify" style={inputStyle} />
+          </label>
         </div>
-      </div>
+      )}
 
-      {/* Consignment tags */}
-      <div style={{ marginBottom: 20 }}>
-        <div className="font-mono" style={{ color: "var(--text-secondary)", marginBottom: 8 }}>
-          01 / CONSIGNMENT TYPE
+      {selectedTag === "Vocal feature" && (
+        <div
+          style={{
+            display: "grid",
+            gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 230px), 1fr))",
+            gap: 16,
+            marginBottom: 16,
+          }}
+        >
+          <label style={{ display: "grid", gap: 6 }}>
+            <span className="font-mono" style={{ color: "var(--text-secondary)" }}>Artist / Producer</span>
+            <input type="text" required value={name} onChange={(e) => setName(e.target.value)} placeholder="Your name or handle" style={inputStyle} />
+          </label>
+          <label style={{ display: "grid", gap: 6 }}>
+            <span className="font-mono" style={{ color: "var(--text-secondary)" }}>BPM & Key</span>
+            <input type="text" value={bpmKey} onChange={(e) => setBpmKey(e.target.value)} placeholder="e.g. 92 BPM / F#m" style={inputStyle} />
+          </label>
+          <label style={{ display: "grid", gap: 6 }}>
+            <span className="font-mono" style={{ color: "var(--text-secondary)" }}>Demo / Stems Link</span>
+            <input type="text" value={demoLink} onChange={(e) => setDemoLink(e.target.value)} placeholder="Private SoundCloud / Drive" style={inputStyle} />
+          </label>
+          <label style={{ display: "grid", gap: 6 }}>
+            <span className="font-mono" style={{ color: "var(--text-secondary)" }}>Target Release</span>
+            <input type="text" value={deadline} onChange={(e) => setDeadline(e.target.value)} placeholder="e.g. January" style={inputStyle} />
+          </label>
+          <label style={{ display: "grid", gap: 6 }}>
+            <span className="font-mono" style={{ color: "var(--text-secondary)" }}>Fee / Budget (₹)</span>
+            <input
+              type="text"
+              value={budget}
+              onChange={(e) => setBudget(e.target.value)}
+              placeholder="Open to discuss (or enter ₹ amount)"
+              style={inputStyle}
+            />
+          </label>
         </div>
-        <div style={{ display: "flex", flexWrap: "wrap", gap: 8 }}>
-          {BILTY_TAGS.map((tag) => {
-            const active = selectedTag === tag;
-            return (
-              <button
-                key={tag}
-                type="button"
-                aria-pressed={active}
-                onClick={() => setSelectedTag(tag)}
-                className={active ? "btn-primary" : "btn-secondary"}
-              >
-                {tag}
-              </button>
-            );
-          })}
+      )}
+
+      {selectedTag === "Voiceover / accent gig" && (
+        <div
+          style={{
+            display: "grid",
+            gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 230px), 1fr))",
+            gap: 16,
+            marginBottom: 16,
+          }}
+        >
+          <label style={{ display: "grid", gap: 6 }}>
+            <span className="font-mono" style={{ color: "var(--text-secondary)" }}>Brand / Agency</span>
+            <input type="text" required value={name} onChange={(e) => setName(e.target.value)} placeholder="Name or studio" style={inputStyle} />
+          </label>
+          <label style={{ display: "grid", gap: 6 }}>
+            <span className="font-mono" style={{ color: "var(--text-secondary)" }}>Accent / Language</span>
+            <select value={accentLang} onChange={(e) => setAccentLang(e.target.value)} style={inputStyle}>
+              <option value="Indian English">Indian English</option>
+              <option value="British RP">British RP</option>
+              <option value="Neutral English">Neutral English</option>
+              <option value="Hindi">Hindi</option>
+            </select>
+          </label>
+          <label style={{ display: "grid", gap: 6 }}>
+            <span className="font-mono" style={{ color: "var(--text-secondary)" }}>Usage</span>
+            <select value={usageType} onChange={(e) => setUsageType(e.target.value)} style={inputStyle}>
+              <option value="Web / Social">Web / Social</option>
+              <option value="Commercial / Broadcast">Commercial / Broadcast</option>
+              <option value="Character / Narration">Character / Narration</option>
+            </select>
+          </label>
+          <label style={{ display: "grid", gap: 6 }}>
+            <span className="font-mono" style={{ color: "var(--text-secondary)" }}>Word Count / Duration</span>
+            <input type="text" value={wordCount} onChange={(e) => setWordCount(e.target.value)} placeholder="e.g. 120 words / 45s" style={inputStyle} />
+          </label>
+          <label style={{ display: "grid", gap: 6 }}>
+            <span className="font-mono" style={{ color: "var(--text-secondary)" }}>Deadline</span>
+            <input type="text" value={deadline} onChange={(e) => setDeadline(e.target.value)} placeholder="e.g. 48 hours" style={inputStyle} />
+          </label>
+          <label style={{ display: "grid", gap: 6 }}>
+            <span className="font-mono" style={{ color: "var(--text-secondary)" }}>Budget (₹)</span>
+            <input
+              type="text"
+              value={budget}
+              onChange={(e) => setBudget(e.target.value)}
+              placeholder="Open to discuss (or enter ₹ amount)"
+              style={inputStyle}
+            />
+          </label>
         </div>
-      </div>
+      )}
 
-      <div
-        style={{
-          display: "grid",
-          gridTemplateColumns: "repeat(auto-fit, minmax(230px, 1fr))",
-          gap: 16,
-          marginBottom: 16,
-        }}
-      >
-        <label style={{ display: "grid", gap: 6 }}>
-          <span className="font-mono" style={{ color: "var(--text-secondary)" }}>
-            02 / FROM (NAME OR LABEL)
-          </span>
-          <input
-            type="text"
-            value={fromName}
-            onChange={(e) => setFromName(e.target.value)}
-            placeholder="Aarav / Indie Label"
-            style={inputStyle}
-          />
-        </label>
+      {selectedTag === "Just saying hi" && (
+        <div
+          style={{
+            display: "grid",
+            gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 230px), 1fr))",
+            gap: 16,
+            marginBottom: 16,
+          }}
+        >
+          <label style={{ display: "grid", gap: 6 }}>
+            <span className="font-mono" style={{ color: "var(--text-secondary)" }}>Your Name</span>
+            <input type="text" required value={name} onChange={(e) => setName(e.target.value)} placeholder="Name or handle" style={inputStyle} />
+          </label>
+          <label style={{ display: "grid", gap: 6 }}>
+            <span className="font-mono" style={{ color: "var(--text-secondary)" }}>City</span>
+            <input type="text" value={city} onChange={(e) => setCity(e.target.value)} placeholder="Mumbai / Pune / Anywhere" style={inputStyle} />
+          </label>
+        </div>
+      )}
 
-        <label style={{ display: "grid", gap: 6 }}>
-          <span className="font-mono" style={{ color: "var(--text-secondary)" }}>
-            03 / ORIGIN CITY
-          </span>
-          <input
-            type="text"
-            value={fromCity}
-            onChange={(e) => setFromCity(e.target.value)}
-            placeholder="Mumbai / Bengaluru / London"
-            style={inputStyle}
-          />
-        </label>
-
-        <label style={{ display: "grid", gap: 6 }}>
-          <span className="font-mono" style={{ color: "var(--text-secondary)" }}>
-            04 / DELIVERY DATE (TIMELINE)
-          </span>
-          <input
-            type="text"
-            value={deadline}
-            onChange={(e) => setDeadline(e.target.value)}
-            placeholder="e.g. Dec 18 / 2 weeks"
-            style={inputStyle}
-          />
-        </label>
-
-        <label style={{ display: "grid", gap: 6 }}>
-          <span className="font-mono" style={{ color: "var(--text-secondary)" }}>
-            05 / BUDGET RANGE (OPTIONAL)
-          </span>
-          <select value={budget} onChange={(e) => setBudget(e.target.value)} style={inputStyle}>
-            {BUDGET_BUCKETS.map((b) => (
-              <option key={b} value={b}>
-                {b}
-              </option>
-            ))}
-          </select>
-        </label>
-      </div>
-
-      <label style={{ display: "grid", gap: 6, marginBottom: 16 }}>
+      <label style={{ display: "grid", gap: 6, marginBottom: 20 }}>
         <span className="font-mono" style={{ color: "var(--text-secondary)" }}>
-          06 / WEIGHT (PROJECT SCOPE & DELIVERABLES)
+          {selectedTag === "Just saying hi" ? "Message" : "Notes / Script"}
         </span>
         <textarea
           rows={3}
-          value={scope}
-          onChange={(e) => setScope(e.target.value)}
-          placeholder="Single cover art + 64 px check, or 30s commercial voiceover in neutral English..."
+          value={notes}
+          onChange={(e) => setNotes(e.target.value)}
+          placeholder="Keep it brief..."
           style={{ ...inputStyle, minHeight: 88, resize: "vertical" }}
         />
       </label>
 
-      <div
-        style={{
-          display: "grid",
-          gridTemplateColumns: "repeat(auto-fit, minmax(230px, 1fr))",
-          gap: 16,
-          marginBottom: 24,
-        }}
-      >
-        <label style={{ display: "grid", gap: 6 }}>
-          <span className="font-mono" style={{ color: "var(--text-secondary)" }}>
-            07 / REFERENCE LINKS
-          </span>
-          <input
-            type="text"
-            value={refs}
-            onChange={(e) => setRefs(e.target.value)}
-            placeholder="Spotify / Drive / moodboard URL"
-            style={inputStyle}
-          />
-        </label>
-
-        <label style={{ display: "grid", gap: 6 }}>
-          <span className="font-mono" style={{ color: "var(--text-secondary)" }}>
-            08 / HOW DID YOU FIND ME
-          </span>
-          <input
-            type="text"
-            value={source}
-            onChange={(e) => setSource(e.target.value)}
-            placeholder="Instagram / Spotify / referral"
-            style={inputStyle}
-          />
-        </label>
-      </div>
-
-      <div style={{ display: "flex", gap: 12, flexWrap: "wrap", alignItems: "center" }}>
-        <button type="button" className="btn-primary" onClick={handleCopyBrief}>
-          Copy Brief
-        </button>
-        <button type="button" className="btn-secondary" onClick={handleEmailBrief}>
-          Open in Email Client
-        </button>
-      </div>
-
-      {statusMessage && (
-        <p role="status" className="font-mono" style={{ color: "var(--accent-signal)", marginTop: 14 }}>
-          {statusMessage}
-        </p>
-      )}
-
-      {showFallback && (
-        <div style={{ marginTop: 12 }}>
-          <label className="font-mono" style={{ display: "block", marginBottom: 6, color: "var(--text-secondary)" }}>
-            MANUAL COPY FALLBACK
-          </label>
-          <textarea
-            readOnly
-            rows={7}
-            value={briefText}
-            onFocus={(e) => e.currentTarget.select()}
-            style={{ ...inputStyle, fontFamily: "var(--font-mono)", fontSize: 12 }}
-          />
-        </div>
-      )}
-    </div>
+      <button type="submit" className="btn-primary">
+        Send Email
+      </button>
+    </form>
   );
 }

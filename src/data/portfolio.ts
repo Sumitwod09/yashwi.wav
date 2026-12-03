@@ -432,8 +432,8 @@ export const BILTY_TAGS = [
 ] as const;
 
 export const BUDGET_BUCKETS = [
-  "Under INR 15k / $200",
-  "INR 15k to 35k / $200 to $450",
-  "INR 35k+ / $450+",
-  "To be discussed",
+  "Under ₹15,000",
+  "₹15,000 to ₹35,000",
+  "₹35,000+",
+  "Open to discuss",
 ] as const;
